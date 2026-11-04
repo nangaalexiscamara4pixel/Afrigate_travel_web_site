@@ -3,9 +3,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAppointmentEmails } from "@/lib/booking/server";
 
 /**
- * Rappels 24 h avant les rendez-vous confirmés (ou en attente).
- * Appelé toutes les heures par Supabase pg_cron (voir supabase/cron.sql) ou par un cron Vercel.
- * Protégé par l'en-tête « Authorization: Bearer <CRON_SECRET> ».
+ * Rappels la veille des rendez-vous confirmés (ou en attente).
+ * Appelé chaque matin à 8 h par le cron Vercel (vercel.json), qui envoie automatiquement
+ * l'en-tête « Authorization: Bearer <CRON_SECRET> ».
  */
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -14,14 +14,15 @@ export async function GET(request: NextRequest) {
   }
   const db = createAdminClient();
   const now = Date.now();
-  // fenêtre large (22 h – 26 h) pour tolérer un passage manqué ; reminder_sent_at évite les doublons
+  // Un passage par jour : la fenêtre de 24 h (de +12 h à +36 h) couvre tous les rendez-vous du
+  // lendemain sans trou d'un jour à l'autre ; reminder_sent_at évite les doublons.
   const { data } = await db
     .from("appointments")
     .select("*")
     .in("status", ["pending", "confirmed"])
     .is("reminder_sent_at", null)
-    .gte("starts_at", new Date(now + 22 * 3_600_000).toISOString())
-    .lte("starts_at", new Date(now + 26 * 3_600_000).toISOString());
+    .gte("starts_at", new Date(now + 12 * 3_600_000).toISOString())
+    .lt("starts_at", new Date(now + 36 * 3_600_000).toISOString());
 
   let sent = 0;
   for (const a of data ?? []) {

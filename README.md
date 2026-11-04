@@ -66,7 +66,7 @@ E-mails envoyés automatiquement : accusé de réception de question, réponse �
 1. Mettre le projet sur GitHub, puis **Vercel → Add New → Project** et importer le dépôt.
 2. **Settings → Environment Variables** : ajouter toutes les variables de `.env.example` (avec `NEXT_PUBLIC_SITE_URL` = l'URL finale, ex. `https://www.afrigate-travel.com`).
 3. Déployer. Ajouter ensuite votre nom de domaine dans *Settings → Domains*.
-4. **Rappels 24 h avant les RDV** : choisir une valeur secrète pour `CRON_SECRET` (sur Vercel), activer les extensions `pg_cron` et `pg_net` dans Supabase (*Database → Extensions*), puis exécuter `supabase/cron.sql` après y avoir remplacé l'URL du site et le secret.
+4. **Rappels de rendez-vous** : déjà actifs. `vercel.json` programme un passage chaque matin à 8 h (heure de Conakry) qui envoie un rappel pour les rendez-vous du lendemain. Il suffit que `CRON_SECRET` soit défini sur Vercel. (Alternative horaire : `supabase/cron.sql` avec pg_cron.)
 5. (Optionnel) Anti-robot **Cloudflare Turnstile** : renseigner `NEXT_PUBLIC_TURNSTILE_SITE_KEY` et `TURNSTILE_SECRET_KEY`. Sans ces clés, la protection repose sur le champ piège (honeypot) et la limitation de fréquence.
 
 ---

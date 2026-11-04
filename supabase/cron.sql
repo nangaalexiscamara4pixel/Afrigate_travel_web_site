@@ -1,4 +1,6 @@
 -- =====================================================================
+-- FACULTATIF — les rappels sont déjà envoyés chaque matin par le cron Vercel (vercel.json).
+-- Ce script ne sert que si vous voulez un passage toutes les heures via pg_cron.
 -- Rappels de rendez-vous : appel horaire de /api/cron/reminders par pg_cron
 -- À exécuter UNE FOIS dans le SQL Editor, APRÈS le déploiement du site,
 -- en remplaçant les deux valeurs entre chevrons :
