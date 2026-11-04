@@ -1,0 +1,10 @@
+/** Données structurées schema.org (SEO). */
+export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+  return (
+    <script
+      type="application/ld+json"
+      // échappe « < » pour éviter toute fermeture prématurée de la balise script
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}

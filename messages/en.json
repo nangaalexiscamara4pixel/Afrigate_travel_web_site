@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "title": "AFRIGATE TRAVEL — Study abroad",
+    "description": "[TO COMPLETE] English version not enabled yet."
+  },
+  "common": {
+    "toggleTheme": "Toggle theme",
+    "whatsappAria": "Message us on WhatsApp",
+    "whatsappPrefill": "Hello AFRIGATE TRAVEL, I would like information about studying abroad.",
+    "skipToContent": "Skip to content"
+  },
+  "home": {
+    "eyebrow": "Study abroad support agency",
+    "title": "Your journey, our mission",
+    "subtitle": "From admission to departure, we support African candidates towards 9 study destinations.",
+    "ctaQuestion": "Ask a question",
+    "ctaDesign": "See the design system",
+    "wip": "Site under construction — step 1: foundations"
+  },
+  "journey": {
+    "admission": "Admission",
+    "visa": "Visa",
+    "departure": "Departure"
+  }
+}

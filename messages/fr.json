@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "title": "AFRIGATE TRAVEL — Études à l'étranger",
+    "description": "AFRIGATE TRAVEL accompagne les candidats africains dans leur projet d'études à l'étranger : admission, visa et départ vers la France, la Belgique, le Luxembourg, la Roumanie, la Pologne, la Hongrie, la Russie, la Biélorussie et la Chine."
+  },
+  "common": {
+    "toggleTheme": "Changer de thème",
+    "whatsappAria": "Nous écrire sur WhatsApp",
+    "whatsappPrefill": "Bonjour AFRIGATE TRAVEL, j'aimerais avoir des informations sur les études à l'étranger.",
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "discover": "Découvrir",
+    "comingSoon": "Cette page arrive bientôt.",
+    "backHome": "Retour à l'accueil",
+    "demoNotice": "Contenu de démonstration — à compléter depuis l'espace admin"
+  },
+  "nav": {
+    "home": "Accueil",
+    "destinations": "Destinations",
+    "journey": "Le parcours",
+    "agency": "L'agence",
+    "contact": "Contact",
+    "ask": "Poser une question",
+    "book": "Prendre rendez-vous",
+    "clientArea": "Espace client"
+  },
+  "hero": {
+    "eyebrow": "Études à l'étranger · Admission · Visa · Départ",
+    "title": "Votre voyage, notre mission",
+    "subtitle": "De la Guinée et de toute l'Afrique vers 9 pays d'études : nous vous accompagnons pas à pas, de l'admission jusqu'au départ.",
+    "ctaQuestion": "Poser une question",
+    "ctaDestinations": "Voir les destinations",
+    "hint": "Survolez un pays sur le globe",
+    "from": "Départ de Conakry"
+  },
+  "agency": {
+    "eyebrow": "L'agence",
+    "title": "Afrigate Travel, votre passerelle vers l'Europe",
+    "body": "Née de la volonté de rendre les <b>études en Europe plus accessibles</b>, Afrigate Travel accompagne les étudiants et les personnes ambitieuses dans la réalisation de leurs <b>projets d'études à l'étranger</b>. Nous transformons leurs <b>ambitions en projets concrets</b> grâce à un <b>accompagnement personnalisé</b> à chaque étape du parcours.",
+    "points": {
+      "personal": "Un conseiller dédié à votre dossier",
+      "transparent": "Des étapes claires et un suivi en ligne",
+      "network": "9 destinations, chacune avec sa procédure propre"
+    },
+    "more": "En savoir plus sur l'agence"
+  },
+  "journey": {
+    "eyebrow": "Le parcours",
+    "title": "Trois grandes étapes vers vos études",
+    "admission": "Admission",
+    "admissionText": "Choix de l'établissement et de la formation, constitution du dossier et candidature.",
+    "visa": "Visa",
+    "visaText": "Préparation des pièces, prise de rendez-vous et dépôt de la demande de visa étudiant.",
+    "departure": "Départ",
+    "departureText": "Billet, logement, arrivée : nous vous préparons à votre nouvelle vie d'étudiant.",
+    "step": "Étape {n}"
+  },
+  "countries": {
+    "eyebrow": "Destinations",
+    "title": "9 pays, 9 procédures indépendantes",
+    "subtitle": "Chaque pays a ses propres règles d'admission et de visa. Choisissez votre destination pour découvrir son parcours."
+  },
+  "stats": {
+    "eyebrow": "En chiffres"
+  },
+  "testimonials": {
+    "eyebrow": "Témoignages",
+    "title": "Ils ont réalisé leur projet",
+    "previous": "Témoignage précédent",
+    "next": "Témoignage suivant",
+    "goTo": "Afficher le témoignage {n}"
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "title": "Vous vous posez des questions ?"
+  },
+  "cta": {
+    "title": "Prêt·e à démarrer votre projet d'études ?",
+    "body": "Posez-nous votre question : nous vous répondons par WhatsApp ou par e-mail. Vous pourrez ensuite réserver un appel avec un conseiller.",
+    "ask": "Poser une question",
+    "book": "Prendre rendez-vous"
+  },
+  "countryPage": {
+    "eyebrow": "Étudier à l'étranger",
+    "interested": "Je suis intéressé·e",
+    "book": "Réserver un appel",
+    "faq": "FAQ",
+    "faqTitle": "Questions fréquentes — {country}",
+    "ctaTitle": "Votre projet d'études : {country}",
+    "ctaBody": "Posez-nous votre question : un conseiller vous répond et vous guide sur la procédure propre à ce pays.",
+    "whatsappPrefill": "Bonjour AFRIGATE TRAVEL, je suis intéressé·e par les études : {country}."
+  },
+  "about": {
+    "title": "L'agence",
+    "lead": "Afrigate Travel, votre <b>passerelle vers l'Europe</b>.",
+    "storyTitle": "Notre histoire",
+    "story": "Née de la volonté de rendre les <b>études en Europe plus accessibles</b>, Afrigate Travel accompagne les étudiants et les personnes ambitieuses dans la réalisation de leurs <b>projets d'études à l'étranger</b>. Nous transformons leurs <b>ambitions en projets concrets</b> grâce à un <b>accompagnement personnalisé</b> à chaque étape du parcours.",
+    "missionTitle": "Notre mission",
+    "mission": "Notre mission est de <b>faciliter les projets d'études en Europe</b> en offrant un accompagnement <b>fiable, personnalisé et transparent</b>, de l’<b>orientation académique</b> jusqu'à la <b>préparation du départ</b>.",
+    "valuesTitle": "Nos valeurs",
+    "values": {
+      "trust": "Confiance",
+      "trustText": "Nous construisons une <b>relation solide</b> avec chaque client grâce à notre <b>engagement</b>, notre <b>sérieux</b> et notre <b>fiabilité</b>.",
+      "clarity": "Clarté",
+      "clarityText": "Nous fournissons des <b>informations transparentes</b> et des <b>conseils précis</b> pour permettre à chacun de prendre les bonnes décisions.",
+      "care": "Proximité",
+      "careText": "Nous sommes <b>à l'écoute</b> de chaque étudiant et restons <b>disponibles</b> pour l'accompagner <b>personnellement à chaque étape</b>."
+    },
+    "teamTitle": "L'équipe",
+    "contactTitle": "Nous rencontrer à Conakry",
+    "address": "Notre partenaire YL Group Consulting Voyage, à la T8 (Conakry, Guinée)",
+    "missionLead": "Ouvrir les portes de l'Europe à votre avenir."
+  },
+  "footer": {
+    "tagline": "Votre voyage, notre mission.",
+    "explore": "Explorer",
+    "destinations": "Destinations",
+    "contact": "Nous contacter",
+    "legal": "Informations",
+    "privacy": "Politique de confidentialité",
+    "legalNotice": "Mentions légales",
+    "rights": "Tous droits réservés."
+  }
+}
