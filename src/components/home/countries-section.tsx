@@ -41,7 +41,10 @@ export function CountriesSection({ countries }: { countries: HomeCountry[] }) {
                     />
                   )}
                   <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
-                    <Flag iso={c.iso} className="h-10 w-15 rounded-md" title={c.name} />
+                    <span className="flex items-center gap-3">
+                      <Flag iso={c.iso} className="h-10 w-15 rounded-md" title={c.name} />
+                      {c.comingSoon && <span className="inline-flex items-center gap-1 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber uppercase">⏳ Bientôt</span>}
+                    </span>
                     <span className="flex size-10 items-center justify-center rounded-full border border-white/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-orange group-hover:bg-orange group-hover:text-night">
                       <ArrowUpRight className="size-5" />
                     </span>

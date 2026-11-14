@@ -3,7 +3,7 @@ import { cache } from "react";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { demoCountries } from "@/config/countries";
-import { t } from "@/lib/utils";
+import { COMING_SOON_TAGLINE, isComingSoon, t } from "@/lib/utils";
 import { cleanHtml } from "@/lib/sanitize";
 import { siteConfig } from "@/config/site";
 
@@ -18,6 +18,8 @@ export type HomeCountry = {
   lat: number;
   lng: number;
   image: string | null;
+  /** Procédure pas encore rédigée : étiquette « Bientôt ». */
+  comingSoon: boolean;
 };
 export type HomeStat = { key: string; label: string; value: number; prefix: string; suffix: string };
 export type HomeTestimonial = { id: string; author: string; detail: string; quote: string; photo: string | null; countryIso: string | null };
@@ -37,8 +39,9 @@ function demoContent(): HomeContent {
     isDemo: true,
     countries: demoCountries.map((c) => ({
       ...c,
-      tagline: `${TODO} Accroche pour ${c.name}`,
+      tagline: COMING_SOON_TAGLINE,
       image: null,
+      comingSoon: true,
     })),
     stats: [
       { key: "candidates", label: "Candidats accompagnés", value: 0, prefix: "", suffix: "+" },
@@ -87,7 +90,8 @@ export const getHomeContent = cache(async (locale: string): Promise<HomeContent>
       slug: c.slug,
       iso: c.iso_code,
       name: t(c.name, locale),
-      tagline: t(c.tagline, locale),
+      comingSoon: isComingSoon(t(c.tagline, locale), t(c.intro, locale)),
+      tagline: isComingSoon(t(c.tagline, locale), t(c.intro, locale)) ? COMING_SOON_TAGLINE : t(c.tagline, locale),
       accent: c.accent_color,
       accentAlt: c.accent_color_alt,
       lat: c.latitude ?? 0,

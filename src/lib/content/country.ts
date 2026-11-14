@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { demoCountries } from "@/config/countries";
 import { cleanHtml } from "@/lib/sanitize";
-import { t } from "@/lib/utils";
+import { COMING_SOON_TAGLINE, isComingSoon, t } from "@/lib/utils";
 import type { ProcedureKind, SectionKind } from "@/types/database";
 
 export type CountryStep = { id: string; title: string; description: string; duration: string };
@@ -33,6 +33,8 @@ export type CountryPageData = {
   seoTitle: string;
   seoDescription: string;
   blocks: CountryBlock[];
+  /** Procédure pas encore rédigée : la page affiche « bientôt disponible » au lieu du contenu provisoire. */
+  comingSoon: boolean;
   faqs: { id: string; question: string; answer: string }[];
 };
 
@@ -103,7 +105,8 @@ function demoCountry(slug: string): CountryPageData | null {
     slug: c.slug,
     iso: c.iso,
     name: c.name,
-    tagline: `${todo} Accroche pour ${c.name}`,
+    tagline: COMING_SOON_TAGLINE,
+    comingSoon: true,
     intro: `<p>${todo} Présentation des études ${en}.</p>`,
     heroImage: null,
     accent: c.accent,
@@ -145,7 +148,8 @@ export const getCountryPage = cache(async (slug: string, locale: string): Promis
     slug: c.slug,
     iso: c.iso_code,
     name: t(c.name, locale),
-    tagline: t(c.tagline, locale),
+    comingSoon: isComingSoon(t(c.tagline, locale), t(c.intro, locale)),
+    tagline: isComingSoon(t(c.tagline, locale), t(c.intro, locale)) ? COMING_SOON_TAGLINE : t(c.tagline, locale),
     intro: cleanHtml(t(c.intro, locale)),
     heroImage: c.hero_image_url,
     accent: c.accent_color,

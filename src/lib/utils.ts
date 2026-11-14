@@ -30,6 +30,19 @@ export function countryAccentVars(accent: string): Record<string, string> {
   };
 }
 
+/** Marqueur des textes provisoires saisis dans le seed et l'admin. */
+export const TODO_MARK = "[À COMPLÉTER]";
+
+/**
+ * Un pays est « bientôt disponible » tant que son accroche ou sa présentation contient encore
+ * le marqueur [À COMPLÉTER]. L'étiquette disparaît d'elle-même dès que ces textes sont remplis.
+ */
+export function isComingSoon(...texts: (string | null | undefined)[]) {
+  return texts.some((x) => x?.includes(TODO_MARK));
+}
+
+export const COMING_SOON_TAGLINE = "Procédure bientôt disponible";
+
 export function t(value: Localized | null | undefined, locale: string): string {
   if (!value) return "";
   return (value as Record<string, string | null | undefined>)[locale] || value.fr || "";

@@ -36,6 +36,7 @@ export type GlobeCountry = {
   iso: string;
   name: string;
   tagline: string;
+  comingSoon?: boolean;
   accent: string;
   lat: number;
   lng: number;
@@ -245,6 +246,7 @@ function Marker({
               <Flag iso={country.iso} className="h-6 w-9" />
               <p className="font-display text-lg leading-none font-semibold">{country.name}</p>
             </div>
+            {country.comingSoon && <span className="mt-2 inline-block rounded-full bg-amber/20 px-2 py-0.5 text-[10px] font-semibold text-amber uppercase">⏳ Bientôt</span>}
             <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">{country.tagline}</p>
             <a
               href={href}

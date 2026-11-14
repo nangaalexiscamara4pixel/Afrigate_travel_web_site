@@ -100,6 +100,7 @@ export function Hero({ countries }: { countries: HomeCountry[] }) {
                   )}
                 >
                   <Flag iso={c.iso} /> {c.name}
+                  {c.comingSoon && <span className="rounded-full bg-amber/20 px-1.5 text-[10px] font-semibold text-amber uppercase">bientôt</span>}
                 </Link>
               </li>
             ))}

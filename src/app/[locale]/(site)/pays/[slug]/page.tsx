@@ -67,7 +67,7 @@ export default async function CountryPage({ params }: Params) {
               { "@type": "ListItem", position: 2, name: c.name, item: `${siteConfig.url}/pays/${c.slug}` },
             ],
           },
-          ...(c.faqs.length
+          ...(c.faqs.length && !c.comingSoon
             ? [
                 {
                   "@context": "https://schema.org",
@@ -105,6 +105,11 @@ export default async function CountryPage({ params }: Params) {
           <h1 className="mt-2 text-5xl font-semibold sm:text-7xl">
             <SplitText text={c.name} />
           </h1>
+          {c.comingSoon && (
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber/60 bg-amber/15 px-4 py-1.5 text-sm font-semibold text-amber">
+              ⏳ Bientôt disponible
+            </p>
+          )}
           <p className="mt-4 max-w-2xl text-xl text-muted-foreground">{c.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Magnetic>
@@ -138,6 +143,32 @@ export default async function CountryPage({ params }: Params) {
         </div>
       </section>
 
+      {c.comingSoon ? (
+        <div className="container-page py-16 lg:py-24">
+          <Reveal>
+            <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] border bg-card p-8 text-center shadow-soft sm:p-12">
+              <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: `linear-gradient(90deg, ${c.accent}, ${c.accentAlt ?? c.accent})` }} />
+              <p className="text-5xl">⏳</p>
+              <h2 className="mt-4 text-2xl font-semibold sm:text-4xl">La procédure pour {c.name} arrive bientôt</h2>
+              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+                Notre équipe prépare les informations détaillées (étapes, documents, frais). En attendant, posez-nous vos
+                questions : un conseiller vous répond et vous guide dès maintenant.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Button asChild size="lg">
+                  <Link href={interestedHref}>
+                    <MessageCircleQuestion /> {t("interested")}
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/#destinations">Voir les autres destinations</Link>
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      ) : (
+      <>
       {/* Sous le bandeau (pas de chevauchement), puis collé juste sous la barre du haut */}
       <div className="sticky top-[76px] z-30 mt-4 bg-background/95 py-2 backdrop-blur-md">
         <div className="container-page">
@@ -192,6 +223,8 @@ export default async function CountryPage({ params }: Params) {
           </div>
         </Reveal>
       </div>
+      </>
+      )}
     </main>
   );
 }
