@@ -85,16 +85,14 @@ export default async function CountryPage({ params }: Params) {
 
       {/* Hero propre au pays */}
       <section className="bg-gradient-night dark relative isolate overflow-hidden pt-32 pb-20 text-foreground sm:pt-40 sm:pb-28">
-        {c.heroImage && (
-          <Image src={c.heroImage} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-35" />
-        )}
         <div
           aria-hidden
           className="absolute -top-40 -right-40 -z-10 size-[44rem] rounded-full opacity-45 blur-3xl"
           style={{ background: `radial-gradient(circle, ${c.accent}, ${c.accentAlt ?? c.accent} 55%, transparent 70%)` }}
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5" style={{ background: `linear-gradient(90deg, ${c.accent}, ${c.accentAlt ?? c.accent})` }} />
-        <div className="container-page">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
           <nav aria-label="Fil d'Ariane" className="mb-8 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-foreground">Accueil</Link>
             <ChevronRight className="size-3.5" />
@@ -122,6 +120,21 @@ export default async function CountryPage({ params }: Params) {
               </a>
             </Button>
           </div>
+          </div>
+
+          {/* Image du pays (Admin → Pays → Image du bandeau), dans un cadre aux couleurs du drapeau */}
+          {c.heroImage && (
+            <Reveal className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:w-[22rem]">
+              <div
+                aria-hidden
+                className="absolute -inset-3 rotate-3 rounded-[2.25rem] opacity-80"
+                style={{ background: `linear-gradient(135deg, ${c.accent}, ${c.accentAlt ?? c.accent})` }}
+              />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white/90 bg-white shadow-glow">
+                <Image src={c.heroImage} alt={`Étudier : ${c.name}`} fill priority sizes="(min-width: 1024px) 352px, 384px" className="object-cover object-top" />
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
 
