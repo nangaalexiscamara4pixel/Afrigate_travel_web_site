@@ -14,7 +14,7 @@ import { CountryBlockView } from "@/components/country/country-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getCountryPage, getCountrySlugs } from "@/lib/content/country";
 import { htmlToText } from "@/lib/sanitize";
-import { countryAccentVars } from "@/lib/utils";
+import { countryAccentVars, isComingSoon } from "@/lib/utils";
 import { siteConfig, whatsappLink } from "@/config/site";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const c = await getCountryPage(slug, locale);
   if (!c) return {};
-  const description = c.seoDescription || htmlToText(c.intro).slice(0, 160);
+  const description = c.comingSoon || isComingSoon(c.seoDescription)
+    ? `Études : ${c.name}. Procédure bientôt disponible — posez vos questions à AFRIGATE TRAVEL dès maintenant.`
+    : c.seoDescription || htmlToText(c.intro).slice(0, 160);
   return {
     title: c.seoTitle,
     description,

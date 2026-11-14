@@ -105,7 +105,8 @@ export const getHomeContent = cache(async (locale: string): Promise<HomeContent>
       prefix: s.prefix,
       suffix: s.suffix,
     })),
-    testimonials: (testimonials.data ?? []).map((x) => ({
+    // Les témoignages d'exemple ([À COMPLÉTER]) ne sont jamais montrés au public
+    testimonials: (testimonials.data ?? []).filter((x) => !isComingSoon(x.author_name, t(x.quote, locale))).map((x) => ({
       id: x.id,
       author: x.author_name,
       detail: t(x.author_detail, locale),
