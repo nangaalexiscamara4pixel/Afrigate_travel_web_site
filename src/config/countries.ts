@@ -1,5 +1,5 @@
 /**
- * Données de démonstration des 9 pays, identiques au seed SQL.
+ * Données de démonstration des pays (les 9 du seed SQL, plus la Suisse ajoutée ensuite).
  * Utilisées uniquement tant que Supabase n'est pas branché : la source de vérité
  * est la table `countries`, éditable depuis l'admin.
  */
@@ -22,5 +22,6 @@ export const demoCountries: CountryPreview[] = [
   { slug: "hongrie", iso: "HU", name: "Hongrie", accent: "#477050", accentAlt: "#CE2939", lat: 47.4979, lng: 19.0402 },
   { slug: "russie", iso: "RU", name: "Russie", accent: "#0039A6", accentAlt: "#D52B1E", lat: 55.7558, lng: 37.6173 },
   { slug: "bielorussie", iso: "BY", name: "Biélorussie", accent: "#C8313E", accentAlt: "#4AA657", lat: 53.9006, lng: 27.559 },
+  { slug: "suisse", iso: "CH", name: "Suisse", accent: "#D52B1E", accentAlt: null, lat: 46.948, lng: 7.4474 },
   { slug: "chine", iso: "CN", name: "Chine", accent: "#DE2910", accentAlt: "#FFDE00", lat: 39.9042, lng: 116.4074 },
 ];

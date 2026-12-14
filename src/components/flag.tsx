@@ -36,6 +36,14 @@ const FLAGS: Record<string, React.ReactNode> = {
       ))}
     </>
   ),
+  // Drapeau carré à l'origine : croix blanche centrée sur fond rouge
+  CH: (
+    <>
+      <rect width="30" height="20" fill="#D52B1E" />
+      <rect x="13" y="4" width="4" height="12" fill="#FFFFFF" />
+      <rect x="9" y="8" width="12" height="4" fill="#FFFFFF" />
+    </>
+  ),
   CN: (
     <>
       <rect width="30" height="20" fill="#DE2910" />

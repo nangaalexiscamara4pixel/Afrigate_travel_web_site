@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "AFRIGATE TRAVEL — Études à l'étranger",
-    "description": "AFRIGATE TRAVEL accompagne les candidats africains dans leur projet d'études à l'étranger : admission, visa et départ vers la France, la Belgique, le Luxembourg, la Roumanie, la Pologne, la Hongrie, la Russie, la Biélorussie et la Chine."
+    "description": "AFRIGATE TRAVEL accompagne les candidats africains dans leur projet d'études à l'étranger : admission, visa et départ vers la France, la Belgique, le Luxembourg, la Roumanie, la Pologne, la Hongrie, la Russie, la Biélorussie, la Chine et la Suisse."
   },
   "common": {
     "toggleTheme": "Changer de thème",
@@ -28,7 +28,7 @@
   "hero": {
     "eyebrow": "Études à l'étranger · Admission · Visa · Départ",
     "title": "Votre voyage, notre mission",
-    "subtitle": "De la Guinée et de toute l'Afrique vers 9 pays d'études : nous vous accompagnons pas à pas, de l'admission jusqu'au départ.",
+    "subtitle": "De la Guinée et de toute l'Afrique vers 10 pays d'études : nous vous accompagnons pas à pas, de l'admission jusqu'au départ.",
     "ctaQuestion": "Poser une question",
     "ctaDestinations": "Voir les destinations",
     "hint": "Survolez un pays sur le globe",
@@ -41,7 +41,7 @@
     "points": {
       "personal": "Un conseiller dédié à votre dossier",
       "transparent": "Des étapes claires et un suivi en ligne",
-      "network": "9 destinations, chacune avec sa procédure propre"
+      "network": "10 destinations, chacune avec sa procédure propre"
     },
     "more": "En savoir plus sur l'agence"
   },
@@ -58,7 +58,7 @@
   },
   "countries": {
     "eyebrow": "Destinations",
-    "title": "9 pays, 9 procédures indépendantes",
+    "title": "10 pays, 10 procédures indépendantes",
     "subtitle": "Chaque pays a ses propres règles d'admission et de visa. Choisissez votre destination pour découvrir son parcours."
   },
   "stats": {

@@ -8,7 +8,7 @@ export default function NotFound() {
       <Image src="/brand/logo-mark.png" alt="" width={120} height={120} className="animate-[spin_30s_linear_infinite] motion-reduce:animate-none" />
       <p className="font-display text-7xl font-semibold text-gradient-brand">404</p>
       <h1 className="text-2xl font-semibold">Cette destination n&apos;existe pas (encore)</h1>
-      <p className="max-w-md text-muted-foreground">La page demandée est introuvable. Revenez à l&apos;accueil pour découvrir nos 9 destinations.</p>
+      <p className="max-w-md text-muted-foreground">La page demandée est introuvable. Revenez à l&apos;accueil pour découvrir nos destinations.</p>
       <Button asChild size="lg">
         <Link href="/">Retour à l&apos;accueil</Link>
       </Button>
