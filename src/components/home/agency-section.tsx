@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ArrowRight, Compass, HeartHandshake, ListChecks } from "lucide-react";
+import { ArrowRight, Compass, HeartHandshake, Languages, ListChecks } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHeading } from "@/components/motion/reveal";
@@ -8,6 +8,7 @@ const points = [
   { key: "personal", icon: HeartHandshake },
   { key: "transparent", icon: ListChecks },
   { key: "network", icon: Compass },
+  { key: "english", icon: Languages },
 ] as const;
 
 export function AgencySection() {
